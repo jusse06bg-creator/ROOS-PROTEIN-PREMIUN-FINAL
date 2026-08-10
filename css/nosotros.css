@@ -1,0 +1,916 @@
+/* Cabecera */
+body { 
+  font-family: 'Lato', sans-serif; /* fuente principal */
+}
+
+.cabecera {
+  background-color: #590902;
+  border-bottom: 1px solid #fffcf3;
+  position: fixed;
+  width: 100%;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  min-height: 90px;   /* asegura que no sea muy baja */
+}
+
+/* Contenedor principal */
+.menu {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 1rem 2rem; /* aumenta el espacio vertical */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Logo */
+.menu img {
+  height: 50px;   /* ajusta según lo que quieras */
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+/* Botones */
+.botones {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+.enlaces {
+  text-decoration: none;
+  color: #fffcf3;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: color 0.3s ease;
+  transform: translateX(-2px);
+  font-family: 'Lato', sans-serif;
+}
+
+.enlaces:hover {
+  color: #fffcf3;
+  font-weight: 800;
+}
+
+
+/* =====================================================================
+   PANEL DE CONTROL — VARIABLES
+   ===================================================================== */
+:root {
+  /* ---- Colores generales ---- */
+  --color-texto-oscuro: #2b1c14;
+  --color-marron: #4a2c1a;
+  --color-fondo-claro: #ffffff;
+  --tipodeletra: 'Lato', sans-serif;
+
+  /* Colores de la barrita de cada valor (sección VALORES) */
+  --valor-color-1: #e8b13a; /* Solidaridad */
+  --valor-color-2: #d9534f; /* Compromiso */
+  --valor-color-3: #5a8f3c; /* Responsabilidad */
+  --valor-color-4: #6c4f9c; /* Trabajo en equipo */
+  --valor-color-5: #c96f2f; /* Perseverancia */
+
+  /* ---- SECCIÓN 1: NOSOTROS ---- */
+  --nosotros-imagen: url(/imagenes/caliente.png);
+
+  --nosotros-velo-inicio: rgba(20, 20, 20, 0.55);
+  --nosotros-velo-fin: rgba(20, 20, 20, 0.25);
+
+  /* ---- SECCIÓN 5: NUESTRO EQUIPO ---- */
+  --equipo-fondo-color: #f4efe9;   
+  --equipo-texto-color: #590902 ;  
+
+  --tarjeta-color-1: linear-gradient(135deg, #b03bd6, #6a3fd4);
+  --tarjeta-color-2: linear-gradient(135deg, #29b6d8, #1e6fd9);
+  --tarjeta-color-3: linear-gradient(135deg, #f2a93c, #e8622f);
+}
+
+/* =====================================================================
+   BASE / RESET GENERAL
+   ===================================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--tipodeletra);
+  color: var(--color-texto-oscuro);
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Lato', sans-serif;
+  color: var(--color-marron);
+}
+
+
+/* =====================================================================
+   SECCIÓN 1: NOSOTROS
+   ===================================================================== */
+.banner-nosotros{
+    width:100%;
+    aspect-ratio:16/9;
+    background-image:url("../imagenes/Fondo Roots Protein.jpg");
+    background-size:100% 100%;
+    background-repeat:no-repeat;
+    background-position:center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.nosotros-contenido{
+    width:70%;
+    max-width:900px;
+    text-align:center;
+    padding:60px;
+}
+
+.seccion-nosotros::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,.15);
+}
+
+.contenido-nosotros{
+    position:relative;
+    z-index:2;
+}
+
+.overlay{
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,.45);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:30px;
+}
+
+.overlay h1{
+    color:white;
+    font-size:80px;
+    letter-spacing:5px;
+    font-family: 'Lato', sans-serif;
+    text-shadow:4px 4px 10px rgba(0,0,0,.6);
+}
+
+.overlay p{
+    color:white;
+    width:70%;
+    font-size:30px;
+    line-height:1.7;
+    font-family: 'Lato', sans-serif;
+    text-shadow:2px 2px 6px rgba(0,0,0,.6);
+}
+
+.banner-nosotros h1{
+    font-size:70px;
+    letter-spacing:5px;
+    margin-bottom:30px;
+    font-family: 'Lato', sans-serif;
+}
+
+.banner-nosotros p{
+    font-size:24px;
+    line-height:45px;
+    font-family: 'Lato', sans-serif;
+}
+
+.contenido-nosotros h1{
+    font-size:65px;
+    color:white;
+    font-weight:bold;
+    font-family: 'Lato', sans-serif;
+    text-shadow:3px 3px 10px rgba(0,0,0,.5);
+    margin-bottom:25px;
+}
+
+.contenido-nosotros p{
+    max-width:900px;
+    margin:auto;
+    line-height:1.8;
+    font-family: 'Lato', sans-serif;
+}
+
+/* =====================================================================
+   SECCIÓN 2: NUESTRA HISTORIA
+   ===================================================================== */
+.seccion-historia {
+    width:100%;
+    aspect-ratio:16/9;
+    background-image:url("../imagenes/Fondo\ nuestra\ historia.png");
+    background-size:100% 100%;
+    background-repeat:no-repeat;
+    background-position:center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.seccion-historia h2{
+    font-size:58px;
+    color:#6F4E37;
+    font-family: 'Lato', sans-serif;
+    margin-bottom:10px;
+    letter-spacing: 2px;
+}
+
+.seccion-historia h3{
+    color:#4A403A;
+    font-size:22px;
+    font-weight: 400;
+    font-family: 'Lato', sans-serif;
+    margin-bottom:30px;
+}
+
+.seccion-historia p{
+    width: 90%;
+    font-size:19px;
+    line-height:1.9;
+    color:#4A403A;
+    font-family: 'Lato', sans-serif;
+}
+
+.historia-contenido{
+    max-width:850px;
+    text-align:center;
+    transform: translateY(-40px);
+}
+
+.decoracion-izquierda {
+  top: 20px;
+  left: -20px;
+}
+
+.decoracion-derecha {
+  top: 20px;
+  right: -20px;
+}
+
+/* =====================================================================
+   SECCIÓN 3: MISIÓN Y VISIÓN
+   ===================================================================== */
+.seccion-mision-vision {
+    width:100%;
+    aspect-ratio:16/9;
+    background-image:url("../imagenes/Fondo\ nuestra\ historia.png");
+    background-size:100% 100%;
+    background-repeat:no-repeat;
+    background-position:center;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 12%;
+}
+
+.mision, .vision {
+    width:420px;
+    text-align:center;
+    padding:40px;
+    backdrop-filter:blur(4px);
+}
+
+.mision{
+    transform: translateX(-40px);
+}
+
+.vision{
+    transform: translateX(40px);
+} 
+
+.icono-mv{
+    width:90px;
+    transition: all .4s ease;
+    display:inline-block;
+}
+
+.icono-mv:hover{
+    transform: scale(1.2);
+}
+
+.seccion-mision-vision h2 {
+    font-family: 'Lato', sans-serif;
+    font-size:48px;
+    color:#6F4E37;
+    margin-bottom:25px;
+}
+
+.seccion-mision-vision p {
+    font-family: 'Lato', sans-serif;
+    font-size:19px;
+    line-height:1.9;
+    color:#4A403A;
+}
+
+.imagen-central{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.imagen-central img{
+    width:350px;
+    max-width:100%;
+    transition:.4s;
+}
+
+.imagen-central img:hover{
+    transform:scale(1.05);
+}
+
+/* =====================================================================
+   SECCIÓN 4: VALORES (GRID 2x2 CON TIPOGRAFÍA LATO)
+   ===================================================================== */
+.seccion-valores {
+    width: 100%;
+    aspect-ratio: 16/9;
+    background-image: url("../imagenes/Fondo\ nuestra\ historia.png");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    padding: 60px 10%;
+
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    align-items: center;
+}
+
+.seccion-valores > h2 {
+    grid-column: 1 / -1;
+    text-align: center;
+    font-size: 58px;
+    font-family: 'Lato', sans-serif;
+    color: #6F4E37;
+    margin-bottom: 20px;
+}
+
+.valor {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 30px 20px;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.40);
+    backdrop-filter: blur(4px);
+    border-radius: 18px;
+    transition: transform 0.4s ease;
+    grid-column: auto !important;
+}
+
+.valor:hover {
+    transform: translateY(-8px);
+}
+
+.icono-valor {
+    width: 75px;
+    margin-bottom: 15px;
+    transition: transform 0.4s ease;
+}
+
+.valor h4 {
+    font-family: 'Lato', sans-serif;
+    font-size: 34px;
+    color: #6F4E37;
+    margin-bottom: 15px;
+}
+
+.valor p {
+    font-family: 'Lato', sans-serif;
+    font-size: 18px;
+    line-height: 1.7;
+    color: #4A403A;
+}
+
+/* =====================================================================
+   SECCIÓN 5: NUESTRO EQUIPO
+   ===================================================================== */
+.seccion-equipo{
+    width:100%;
+    aspect-ratio:16/9;
+    background-image:url("../imagenes/Fondo\ nuestra\ historia.png");
+    background-size:100% 100%;
+    background-repeat:no-repeat;
+    background-position:center;
+    padding:100px 8%;
+    text-align:center;
+}
+
+.seccion-equipo h2{
+    font-family: 'Lato', sans-serif;
+    font-size:50px;
+    color:#6F4E37;
+    margin-bottom:90px;
+}
+
+.equipo-contenedor{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:55px;
+}
+
+.miembro{
+    width:260px;
+    background: rgba(255,255,255,.80);
+    padding:25px;
+    border-radius:25px;
+    backdrop-filter:blur(6px);
+    transition:.3s;
+}
+
+.miembro:hover{
+    transform:translateY(-8px);
+    background:white;
+    box-shadow:0 15px 30px rgba(0,0,0,.15);
+}
+
+.foto-contenedor{
+    width:200px;
+    height:200px;
+    margin:auto;
+    position:relative;
+    border-radius:50%;
+}
+
+.foto-contenedor img{
+    width:100%;
+    height:100%;
+    border-radius:50%;
+    object-fit:cover;
+    background:#ececec;
+    border:5px solid #FFF9F0;
+    transition:.4s;
+}
+
+.miembro:hover img{
+    transform:scale(1.08);
+}
+
+.numero{
+    position:absolute;
+    top:-20px;
+    left:50%;
+    transform:translateX(-50%);
+    width:55px;
+    height:55px;
+    border-radius:50%;
+    color: #FFF9F0;
+    font-size:28px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-weight:bold;
+    font-family: 'Lato', sans-serif;
+    z-index:5;
+}
+
+.foto-contenedor::after{
+    content:"";
+    position:absolute;
+    left:50%;
+    bottom:-18px;
+    transform:translateX(-50%);
+    width:220px;
+    height:110px;
+    border:3px solid;
+    border-top:none;
+    border-radius:0 0 120px 120px;
+}
+
+.circulo{
+    position:absolute;
+    bottom:-18px;
+    width:10px;
+    height:10px;
+    border-radius:50%;
+}
+
+.izquierda{ left:-4px; }
+.derecha{ right:-4px; }
+
+.color1::after { border-color:#6F4E37; background-color: transparent; }
+.color1 .numero, .color1 .circulo { border-color:#6F4E37; background-color:#6F4E37; }
+.color1 img { background:#ececec; }
+
+.color2::after { border-color:#6F4E37; background-color: transparent; }
+.color2 .numero, .color2 .circulo { border-color:#6F4E37; background-color:#6F4E37; }
+.color2 img { background:#ececec; }
+
+.color3::after { border-color:#6F4E37; background-color: transparent; }
+.color3 .numero, .color3 .circulo { border-color:#6F4E37; background-color:#6F4E37; }
+.color3 img { background:#ececec; }
+
+.color4::after { border-color:#6F4E37; background-color: transparent; }
+.color4 .numero, .color4 .circulo { border-color:#6F4E37; background-color:#6F4E37; }
+.color4 img { background:#ececec; }
+
+.miembro h3{
+    margin-top:45px;
+    font-size:22px;
+    color:#6F4E37;
+    font-family: 'Lato', sans-serif;
+}
+
+.miembro h4{
+    margin:10px 0;
+    font-style:italic;
+    color:#56070c;
+    font-size:22px;
+    font-family: 'Lato', sans-serif;
+}
+
+.miembro p{
+    color:#4A403A;
+    line-height:1.7;
+    font-size:17px;
+    font-family: 'Lato', sans-serif;
+}
+
+/* =====================================================================
+   FOOTER Y PIE DE PÁGINA
+   ===================================================================== */
+.footer-final{
+    background-color: #590902;
+    padding: 25px 0;
+    width: 100%;
+}
+
+.footer-final-inner{
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
+
+.footer-item{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.footer-item h3{
+    color: white;
+    font-size: 18px;
+    margin: 0;
+    font-family: 'Lato', sans-serif;
+}
+
+.footer-item p{
+    color: white;
+    font-size: 14px;
+    margin: 3px 0 0;
+    font-family: 'Lato', sans-serif;
+}
+* {
+    box-sizing: border-box;
+}
+.icono-cuadro{
+    width: 45px;
+    height: 45px;
+    background: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: 0.3s;
+    border-radius: 50%;
+}
+
+.redes{
+    display: flex;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.redes a{
+    width: 45px;
+    height: 45px;
+    background: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    transition: 0.3s;
+    border-radius: 50%;
+}
+
+.icono-cuadro img, .redes img{
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.icono-cuadro:hover, .redes a:hover{
+    transform: scale(1.15);
+}
+
+.piedepagina{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    background-color: #fffcf3;
+    padding: 25px 40px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-wrap: wrap;
+    font-family: 'Lato', sans-serif;
+}
+
+/* =====================================================================
+   RESPONSIVE — TABLETS Y MÓVILES
+   ===================================================================== */
+html, body {
+  overflow-x: hidden;
+}
+
+html { 
+  scroll-behavior: smooth;
+}
+
+/* ---------- TABLETS (≤992px) ---------- */
+@media (max-width: 992px) {
+  .menu { padding: 1rem 1.2rem; }
+  .botones { gap: 1.2rem; }
+  .enlaces { font-size: 0.85rem; }
+
+  .overlay h1 { font-size: 55px; }
+  .overlay p { width: 90%; font-size: 22px; }
+
+  .seccion-historia { aspect-ratio: auto; padding: 80px 6%; }
+  .seccion-historia h2 { font-size: 42px; }
+
+  .seccion-mision-vision {
+    aspect-ratio: auto;
+    flex-direction: column;
+    gap: 40px;
+    padding: 60px 8%;
+  }
+
+  .mision, .vision {
+    width: 100%;
+    max-width: 480px;
+    transform: none;
+  }
+
+  .imagen-central { order: -1; }
+  .imagen-central img { width: 220px; }
+
+  .seccion-valores {
+    aspect-ratio: auto;
+    grid-template-columns: repeat(2, 1fr);
+    padding: 70px 6%;
+  }
+
+  .seccion-valores > h2 { font-size: 42px; }
+  .valor h4 { font-size: 28px; }
+
+  .seccion-equipo { aspect-ratio: auto; padding: 70px 6%; }
+  .miembro { width: 240px; }
+}
+
+/* ---------- MÓVILES (≤768px) ---------- */
+@media (max-width: 768px) {
+  .cabecera { min-height: 70px; }
+
+  .menu {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.8rem;
+    padding: 0.8rem 1rem;
+  }
+
+  .menu img { height: 40px; }
+
+  .botones {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.8rem;
+  }
+
+  body { padding-top: 110px; }
+
+  .overlay h1 { font-size: 38px; letter-spacing: 2px; }
+  .overlay p { width: 100%; font-size: 18px; }
+
+  .seccion-historia h2 { font-size: 32px; }
+  .seccion-historia h3 { font-size: 18px; }
+  .seccion-historia p { width: 100%; font-size: 17px; }
+
+  .seccion-mision-vision h2 { font-size: 32px; }
+  .seccion-mision-vision p { font-size: 16px; }
+
+  .seccion-valores {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    padding: 60px 6%;
+  }
+
+  .valor {
+    min-height: auto;
+    padding: 30px 20px;
+  }
+
+  .seccion-valores > h2 { font-size: 32px; }
+
+  .seccion-equipo h2 {
+    font-size: 32px;
+    margin-bottom: 60px;
+  }
+
+  .equipo-contenedor { gap: 70px; }
+
+  .miembro {
+    width: 100%;
+    max-width: 280px;
+  }
+
+ .footer-final-inner {
+  flex-direction: column;
+  gap: 1.5rem;
+  text-align: center;
+}
+  .footer-item {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .piedepagina {
+    text-align: center;
+    font-size: 0.85rem;
+    padding: 20px;
+  }
+
+  .banner-nosotros,
+  .seccion-historia,
+  .seccion-mision-vision,
+  .seccion-valores,
+  .seccion-equipo {
+    aspect-ratio: auto;
+    min-height: auto;
+    background-size: cover;
+  }
+
+  .banner-nosotros {
+    min-height: 450px;
+    padding: 40px 20px;
+  }
+
+  .overlay { padding: 20px; }
+}
+
+/* ---------- MÓVILES PEQUEÑOS (≤480px) ---------- */
+@media (max-width: 480px) {
+  .overlay h1 { font-size: 30px; }
+  .overlay p { font-size: 16px; }
+
+  .seccion-historia h2 { font-size: 26px; }
+
+  .imagen-central img { width: 160px; }
+
+  .valor img.icono-valor { width: 60px; }
+  .valor h4 { font-size: 24px; }
+  .valor p { font-size: 16px; }
+
+  .miembro {
+    max-width: 240px;
+    padding: 18px;
+  }
+
+  .foto-contenedor {
+    width: 160px;
+    height: 160px;
+  }
+
+  .foto-contenedor::after {
+    width: 180px;
+    height: 90px;
+  }
+
+  .miembro h3 { font-size: 18px; }
+  .miembro h4 { font-size: 18px; }
+  .miembro p { font-size: 15px; }
+}
+
+
+/* VARIABLES GLOBALES (deben existir una sola vez en el archivo) */
+:root {
+  --bg-guinda: #4D0908;
+  --bg-beige: #FAF8ED;
+  --color-guinda: #4D0908;
+  --color-texto: #2D2D2D;
+  --color-linea: #E2DFD2;
+  --color-subtexto: #777777;
+  --white: #FFFFFF;
+  --font-lato: 'Lato', sans-serif;
+}
+
+/* BLOQUE BEIGE */
+.footer-beige {
+  background-color: var(--bg-beige);
+  padding: 3.5rem 0 1.5rem 0;
+  width: 100%;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 220px 1.4fr 1fr 1.3fr;
+  gap: 2rem;
+  max-width: 1440px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 2rem;
+  align-items: start;
+}
+
+.footer-brand { width: 100%; }
+
+.brand-logo {
+  width: 100%;
+  max-width: 190px;
+  height: auto;
+  display: block;
+}
+
+.col-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--color-guinda);
+  padding-bottom: 0.6rem;
+  margin-bottom: 1.1rem;
+  border-bottom: 1.5px solid var(--color-linea);
+}
+
+.col-content { list-style: none; }
+
+.col-content li {
+  font-size: 0.9rem;
+  color: var(--color-texto);
+  margin-bottom: 0.65rem;
+  line-height: 1.5;
+}
+
+.col-content .label {
+  font-weight: 700;
+  color: var(--color-guinda);
+  margin-right: 0.25rem;
+}
+
+.footer-bottom-wrapper {
+  max-width: 1440px;
+  margin: 3rem auto 0 auto;
+  padding: 0 2rem;
+}
+
+.footer-bottom {
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--color-linea);
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.subtext {
+  font-size: 0.825rem;
+  color: var(--color-subtexto);
+}
+
+/* RESPONSIVE — mismo breakpoint que el resto del sitio */
+@media (max-width: 900px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .brand-logo {
+    max-width: 150px;
+    margin-bottom: 0.5rem;
+  }
+}
+
+/* Ajuste de ancho del texto en Valores — solo desktop, sin tocar el grid */
+@media (min-width: 993px) {
+  .valor p {
+    max-width: 260px;
+    margin: 0 auto;
+  }
+}
